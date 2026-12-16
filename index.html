@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Marketing Studio</title>
 <meta name="claude:search" content="A marketing dashboard for several small businesses. A scrolling ticker shows the latest social media and results numbers, and each business has charts for trends, path to booking, best days to post, audience and top posts. Includes a Refresh button, daily results entry and alerts.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1D1D1B">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -793,6 +797,10 @@ const FEED_ALIAS={biz_launchstudio:'biz_myagency'};
 let lastRefresh=null;
 async function loadFeeds(manual){
   let changed=false, ok=0, fail=0;
+  /* v0.1 of the app saved Launch Studio as biz_launchstudio; fold it into biz_myagency so it appears once */
+  const dup=getBiz('biz_launchstudio'), main=getBiz('biz_myagency');
+  if(dup&&main){ for(const k of Object.keys(dup)) if(k!=='id'&&!filled(main[k])&&filled(dup[k])) main[k]=dup[k]; db.businesses=db.businesses.filter(b=>b!==dup); changed=true; }
+  else if(dup&&!main){ dup.id='biz_myagency'; changed=true; }
   for(const f of FEEDS){ try{
     const r=await fetch(f+'?t='+Date.now(),{cache:'no-store'}); if(!r.ok){ fail++; continue; } const data=await r.json(); ok++;
     for(const s0 of (data.businesses||[])){ if(!s0||typeof s0.id!=='string') continue;
@@ -1607,6 +1615,11 @@ $('#tkPause').addEventListener('click',()=>{ const p=!tickerPaused(); try{ local
 $('#refreshBtn').addEventListener('click',async()=>{ const b=$('#refreshBtn'); if(b.classList.contains('spin')) return; b.classList.add('spin'); b.setAttribute('aria-busy','true'); try{ await loadFeeds(true); }finally{ b.classList.remove('spin'); b.removeAttribute('aria-busy'); } });
 loadFeeds(false);
 const ts=$('#thSel'); if(ts) ts.value=themePref();
+}
+</script>
+<script>
+if ('serviceWorker' in navigator && window.parent === window) {
+  window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); });
 }
 </script>
 <script>

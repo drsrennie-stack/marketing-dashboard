@@ -99,7 +99,8 @@
     "sources": {
      "profile": "Filled Dec 16, 2026 from project notes: site rebuild, Jane setup, Meta audience report and posting rules."
     }
-   }
+   },
+   "name": "Refinery Aesthetics"
   },
   {
    "id": "biz_medmasters",
@@ -126,11 +127,13 @@
     "sources": {
      "profile": "Filled Dec 16, 2026 from project notes."
     }
-   }
+   },
+   "name": "MedMasters Collaborative"
   },
   {
    "id": "biz_myagency",
-   "contactName": "Dr. Sharilyn Rennie"
+   "contactName": "Dr. Sharilyn Rennie",
+   "name": "Launch Studio"
   }
  ]
 }
