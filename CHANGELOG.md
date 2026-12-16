@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.8.0, December 16, 2026 (one combined dashboard)
+
+Combines the three marketing dashboards into this one: Marketing Studio v0.7 (this repo), the daily data feed from the marketing-studio repo, and the ticker and charts from the Compass boards.
+
+Added
+- Live ticker under the top bar: the latest numbers for every business (social media, ad spend, your daily results) with up and down arrows. Pause and Play button; it also pauses on hover.
+- Refresh button in the top bar: reloads the data files and redraws everything, with the time of the last check.
+- Data feeds: data/refinery.json (weekly Facebook and Instagram numbers, from the Compass board) and data/launch-studio.json (from the daily update run). Feed numbers replace old feed numbers; your own edits are never overwritten.
+- Analytics tab, Social media: number cards with sparklines and "What does this mean?" explainers, a day-by-day trend chart with a metric picker, path to booking, period history, best days to post, who follows you, and top posts.
+- Analytics tab: a 30-day chart of the results you enter, with a metric picker.
+- Overview: Live numbers cards, one per business, each with a small chart. Click a card to open that business's analytics.
+- Campaigns tab shows campaigns from the data feed.
+
+Changed
+- Explainer text is lighter (Inter 300) and easier to read.
+
 ## 0.7.0, December 16, 2026 (daily results)
 
 Added

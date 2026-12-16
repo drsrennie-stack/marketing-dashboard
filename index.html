@@ -6,7 +6,7 @@
 <title>Marketing Studio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 /*
 VOICE: quiet commercial software. Calm, exact, dense, never decorative.
@@ -343,6 +343,76 @@ dialog::backdrop{background:rgba(20,20,18,.35)}
 }
 @media (min-width:861px){#menuBtn{display:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+/* ===== Live ticker, charts and explainers (merged from Compass, v0.8) ===== */
+:root{--chart:#7A2A22;--chart-fill:rgba(122,42,34,.10);--chart-2:#8A6A1F;--up:#2F6B47;--down:#A3321F}
+:root[data-theme=dark]{--chart:#E0897E;--chart-fill:rgba(224,137,126,.16);--chart-2:#D9B66E;--up:#7FBF97;--down:#EE8E7C}
+:root[data-theme=console]{--chart:#F09A86;--chart-fill:rgba(240,154,134,.14);--chart-2:#E6C170;--up:#8EDB9B;--down:#F09A86}
+.ticker{flex:none;display:flex;align-items:stretch;border-bottom:1px solid var(--line);background:var(--panel);min-height:38px}
+.ticker .tk-lab{flex:none;display:flex;align-items:center;gap:6px;padding:0 12px;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);border-right:1px solid var(--line)}
+.ticker .tk-lab i.live{width:7px;height:7px;border-radius:50%;background:var(--chart);display:inline-block}
+.tk-view{flex:1;overflow:hidden;position:relative;display:flex;align-items:center}
+.tk-track{display:flex;width:max-content;white-space:nowrap}
+.tk-track.go{animation:tick var(--tk-dur,70s) linear infinite}
+.ticker.paused .tk-track.go,.tk-view:hover .tk-track.go,.tk-view:focus-within .tk-track.go{animation-play-state:paused}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk{flex:none;display:inline-flex;align-items:center;gap:7px;padding:0 18px;font-size:13px;color:var(--ink-2);border-right:1px solid var(--line)}
+.tk .bz{font-size:10px;font-weight:600;letter-spacing:.04em;padding:1px 6px;border-radius:3px;background:var(--bc,var(--ink));color:var(--bt,var(--bg))}
+.tk .tv{font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+.tk .up{color:var(--up);font-weight:500}.tk .down{color:var(--down);font-weight:500}
+.ticker .tk-btn{flex:none;border:0;border-left:1px solid var(--line);background:none;color:var(--ink-2);padding:0 12px;cursor:pointer;display:flex;align-items:center;gap:6px;font-size:12px}
+.ticker .tk-btn:hover{background:var(--hover);color:var(--ink)}
+@media (prefers-reduced-motion:reduce){.tk-view{overflow-x:auto}.tk-track{animation:none!important}}
+.refresh-stamp{font-size:12px;color:var(--ink-3);white-space:nowrap}
+.btn.spin svg{animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+/* KPI cards with sparklines */
+.kgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.kcard{background:var(--panel);border:1px solid var(--line);border-radius:var(--r2);padding:12px 14px;min-width:0;display:flex;flex-direction:column;gap:2px;transition:transform 200ms ease,box-shadow 200ms ease}
+.kcard:hover{transform:translateY(-2px);box-shadow:0 8px 16px rgba(0,0,0,.10)}
+.kcard .k{font-size:12px;color:var(--ink-2);font-weight:500}
+.kcard .v{font-size:24px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.2}
+.kcard .d{font-size:12px}.kcard .d.up{color:var(--up)}.kcard .d.down{color:var(--down)}.kcard .d.flat{color:var(--ink-3)}
+.kcard svg.spk{width:100%;height:40px;margin-top:6px}
+.kgh{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);margin:4px 0 8px}
+details.learn{margin-top:8px;font-size:13px}
+details.learn summary{cursor:pointer;color:var(--ink-2);font-weight:500;font-size:12px}
+details.learn p{margin:6px 0 0;font-weight:300;line-height:1.6;color:var(--ink-2)}
+details.learn p b{font-weight:500;color:var(--ink)}
+/* Line chart */
+.chart-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;padding:12px 14px 0}
+.chart-h .big{font-size:28px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.chart-h .lbl2{font-size:13px;color:var(--ink-2)}
+.chseg{display:flex;flex-wrap:wrap;gap:6px;padding:10px 14px 0}
+.chseg button{border:1px solid var(--line-2);background:var(--panel);color:var(--ink-2);border-radius:999px;padding:3px 11px;font-size:12px;cursor:pointer}
+.chseg button:hover{background:var(--hover)}
+.chseg button[aria-pressed=true]{background:var(--chart);border-color:var(--chart);color:var(--bg);font-weight:500}
+svg.line{display:block;width:100%;height:auto;padding:6px 8px 0}
+svg .axis{font-size:11px;fill:var(--ink-3);font-family:var(--f)}
+svg .peak{font-size:12px;fill:var(--ink);font-weight:600;font-family:var(--f)}
+/* Horizontal bars, funnel, audience */
+.hbar{display:grid;grid-template-columns:minmax(70px,9em) minmax(0,1fr) 4.5em;gap:8px;align-items:center;font-size:13px;margin:5px 0}
+.hbar .tr{height:12px;background:var(--sunken);border-radius:3px;overflow:hidden}
+.hbar .fl{height:100%;background:var(--chart);border-radius:3px}
+.hbar .fl.alt{background:var(--chart-2)}
+.hbar .n{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink-2)}
+.hbar.best .n,.hbar.best>span:first-child{color:var(--ink);font-weight:600}
+.funnel{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;padding:12px 14px}
+.fstep{border:1px solid var(--line);border-radius:var(--r2);padding:10px 12px;position:relative;background:var(--panel)}
+.fstep .k{font-size:12px;color:var(--ink-2)}
+.fstep .v{font-size:22px;font-weight:600;font-variant-numeric:tabular-nums}
+.fstep .r{font-size:12px;color:var(--ink-3)}
+.fstep .fb{height:6px;border-radius:3px;background:var(--chart);margin-top:8px}
+.split{display:flex;height:14px;border-radius:3px;overflow:hidden;margin:6px 0 4px}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--ink-2)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.live-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;padding:12px 14px}
+.livecard{border:1px solid var(--line);border-radius:var(--r2);padding:12px 14px;background:var(--panel);text-align:left;cursor:pointer;color:inherit;font:inherit;transition:transform 200ms ease,box-shadow 200ms ease;min-width:0}
+.livecard:hover{transform:translateY(-2px);box-shadow:0 8px 16px rgba(0,0,0,.10)}
+.livecard .t{display:flex;align-items:center;gap:8px;font-weight:600;font-size:13px}
+.livecard .row{display:flex;justify-content:space-between;gap:8px;font-size:13px;margin-top:6px}
+.livecard .row b{font-weight:600;font-variant-numeric:tabular-nums}
+.livecard svg.spk{width:100%;height:44px;margin-top:8px}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media (max-width:1100px){.trio{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -377,12 +447,19 @@ dialog::backdrop{background:rgba(20,20,18,.35)}
           <div class="empty"><b>No notifications</b>Approval, publishing and renewal alerts start arriving as those modules are built.</div>
         </div>
       </div>
+      <span class="refresh-stamp hide-sm" id="refStamp"></span>
+      <button class="btn" id="refreshBtn" type="button" aria-label="Refresh data"><i data-lucide="refresh-cw"></i><span class="hide-sm">Refresh</span></button>
       <button class="btn icon ghost" id="themeBtn" type="button" aria-label="Switch to dark theme"><i data-lucide="moon"></i></button>
       <div class="rel">
         <button class="btn primary" id="qcBtn" type="button" aria-expanded="false" aria-controls="qcPop" aria-haspopup="menu"><i data-lucide="plus"></i><span class="hide-sm">Create</span></button>
         <div class="pop menu" id="qcPop" role="menu" hidden style="right:0;top:38px"></div>
       </div>
     </header>
+    <div class="ticker" id="ticker" role="region" aria-label="Live numbers">
+      <span class="tk-lab"><i class="live" aria-hidden="true"></i>Live</span>
+      <div class="tk-view"><div class="tk-track" id="tkTrack" aria-hidden="true"></div><p class="sr" id="tkSr"></p></div>
+      <button class="tk-btn" id="tkPause" type="button" aria-label="Pause ticker"><i data-lucide="pause"></i><span>Pause</span></button>
+    </div>
     <main class="content" id="content" tabindex="-1"><div class="wrap" id="view"></div></main>
   </div>
 </div>
@@ -701,9 +778,230 @@ function render(){
   else if(route.view==='app-settings') v.innerHTML=viewSettings();
   else if(route.view==='design-system') v.innerHTML=viewDesign();
   else v.innerHTML=viewPlaceholder(NAV.find(n=>n.id===route.view));
+  renderTicker();
   refreshIcons();
   const name = route.view==='biz' ? bizName(getBiz(route.id)) : (NAV.find(n=>n.id===route.view)||{}).label;
   document.title = name ? `${name} · Marketing Studio` : 'Marketing Studio';
+}
+
+/* ===================== v0.8: data feeds, live ticker, charts (merged from Compass and Marketing Studio v0.1) ===================== */
+/* Feeds are data/*.json in this repo. Feed-owned keys are replaced on every load; every other field only fills blanks, so your own edits stay. */
+const FEEDS=['data/refinery.json','data/launch-studio.json'];
+const FEED_KEYS=['campaigns','metrics','gaps','moves','social','feedUpdatedAt','feedThrough'];
+const FEED_ALIAS={biz_launchstudio:'biz_myagency'};
+let lastRefresh=null;
+async function loadFeeds(manual){
+  let changed=false, ok=0, fail=0;
+  for(const f of FEEDS){ try{
+    const r=await fetch(f+'?t='+Date.now(),{cache:'no-store'}); if(!r.ok){ fail++; continue; } const data=await r.json(); ok++;
+    for(const s0 of (data.businesses||[])){ if(!s0||typeof s0.id!=='string') continue;
+      const src=Object.assign({},s0,{id:FEED_ALIAS[s0.id]||s0.id,feedUpdatedAt:data.updatedAt||'',feedThrough:data.dataThrough||''});
+      let dst=getBiz(src.id);
+      if(!dst){ dst={id:src.id,name:'',relationship:'Client',objectives:[],brandDirection:'',brand:brandBlank(),web:{status:'Not recorded'},contract:{status:'Not recorded'},campaigns:[],notes:'',notesAt:''}; db.businesses.push(dst); }
+      const fill=(d,s)=>{ for(const k of Object.keys(s)){ if(k==='id'||FEED_KEYS.includes(k)) continue; const sv=s[k];
+        if(sv&&typeof sv==='object'&&!Array.isArray(sv)){ d[k]=d[k]&&typeof d[k]==='object'?d[k]:{}; fill(d[k],sv); } else if(!filled(d[k])&&filled(sv)) d[k]=sv; } };
+      fill(dst,src); for(const k of FEED_KEYS) if(src[k]!==undefined) dst[k]=src[k]; changed=true; }
+  }catch(e){ fail++; } }
+  lastRefresh=new Date();
+  if(changed) save();
+  render();
+  const t=lastRefresh.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
+  const st=$('#refStamp'); if(st) st.textContent = ok ? `Updated ${t}` : 'Data files not reachable';
+  if(manual) announce(ok ? `Refreshed at ${t}.${fail?' Some data files could not be reached.':''}` : 'Could not reach the data files. Showing the last saved numbers.');
+  return {ok,fail};
+}
+
+/* ---------- number helpers ---------- */
+const kfmt=n=>{ if(n==null||n===''||isNaN(+n)) return '·'; n=+n; const a=Math.abs(n); return a>=1e6?(n/1e6).toFixed(1).replace(/\.0$/,'')+'M':a>=1e4?(n/1e3).toFixed(1).replace(/\.0$/,'')+'K':n.toLocaleString('en-US',{maximumFractionDigits:2}); };
+const arrowTxt=p=>p==null?['','flat']:p>0?['▲ '+p+'%','up']:p<0?['▼ '+Math.abs(p)+'%','down']:['0%','flat'];
+const shortD=iso=>iso?parseDate(iso).toLocaleDateString('en-US',{month:'short',day:'numeric'}):'';
+const cssv=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+
+/* ---------- social (weekly Meta numbers from the feed) ---------- */
+const SM=[
+ ['fb_views','FB views','Facebook',1],['fb_viewers','FB viewers','Facebook',1],['fb_visits','Page visits','Facebook',1],['interactions','FB interactions','Facebook',1],
+ ['net_follows','Net follows','Facebook',1],['fb_link_clicks','FB link clicks','Facebook',1],['conversations','Conversations','Facebook',1],
+ ['ig_views','IG views','Instagram',1],['ig_reach','IG reach','Instagram',1],['ig_interactions','IG interactions','Instagram',1],['ig_link_clicks','IG link clicks','Instagram',1],
+ ['video_3s','3-second video views','Video',1],['followers','Followers','Followers and results',0],['bookings','Bookings from social','Followers and results',0]];
+const LEARN={
+ fb_views:['How many times your posts were seen on Facebook. One person seeing a post three times counts as three views.','Views show how far your content travels. On their own they are not clients.','Post consistently, use Reels, and put something eye-catching in the first second.'],
+ fb_viewers:['How many different people saw your content at least once. Meta now uses this in place of "reach".','This is the size of your audience. Views divided by viewers tells you how often each person saw you on average.','Make shareable posts (humor, local events, "send this to a friend") and tag your community.'],
+ fb_visits:['How many times someone opened your Facebook Page.','A visit means a post made someone curious enough to learn more. This is where they decide to follow or book.','Keep the Page current with hours, the booking link and recent posts.'],
+ interactions:['Likes, reactions, comments, shares and saves on Facebook, added together.','Interactions show people care. Meta shows posts with more interactions to more people.','End captions with an easy question, ask people to tag a friend, and reply to every comment within a few hours.'],
+ net_follows:['New followers minus people who unfollowed.','Followers chose to keep hearing from you. They see your posts first and are your warmest audience.','Give people a reason to follow: a clear bio, a pinned "start here" post, and a promise of what they get.'],
+ fb_link_clicks:['Taps on a link in your Facebook posts, such as the booking link.','A link click is someone stepping from social media toward booking.','Put the booking link in every caption and say what happens after the tap.'],
+ conversations:['New message conversations started with your business.','A message is a strong sign of interest. These are people asking questions before they book.','Reply the same day, and answer with the booking link so the next step is one tap.'],
+ ig_views:['How many times your content was seen on Instagram.','This shows how far your Instagram content travels.','Post Reels and carousels people save, and keep a steady schedule.'],
+ ig_reach:['How many different Instagram accounts saw your content.','This is your Instagram audience size. Growth here means new people are finding you.','Use Reels, local hashtags and collab posts so Instagram shows you to non-followers.'],
+ ig_interactions:['Likes, comments, shares and saves on Instagram.','Shows whether people engage, not just scroll past.','Ask questions, use polls in Stories, and reply to every comment.'],
+ ig_link_clicks:['Taps on the link in your Instagram profile or Stories.','Instagram hides links in captions, so these taps are the main path to booking from Instagram.','Say "link in bio" and keep the bio link pointed at online booking.'],
+ video_3s:['How many times a video was watched for at least 3 seconds.','The first 3 seconds decide whether someone keeps watching. This shows if your opening hooks people.','Open with a face, bold text or motion in the first second, and keep videos short.'],
+ followers:['Total followers on Facebook and Instagram right now.','Your owned audience. Bigger means more people see each post for free.','Grow with consistent posting, a clear bio, and posts that ask people to follow for more.'],
+ bookings:['Appointments that came from social media, counted from the booking system. Numbers only, never names.','This is the number that matters most. It shows whether social media is turning into real clients.','Ask every new client "How did you hear about us?" and add up the social answers each week.']};
+const socialPeriods=b=>((b.social&&b.social.periods)||[]).slice().sort((x,y)=>String(y.end).localeCompare(String(x.end)));
+const pdays=L=>L&&L.start&&L.end?Math.round((parseDate(L.end)-parseDate(L.start))/864e5)+1:0;
+function sval(L,f){ if(!L) return null; const x=L.extra||{};
+  if(f==='followers') return (x.fb_followers!=null||x.ig_followers!=null)?(+x.fb_followers||0)+(+x.ig_followers||0):null;
+  if(L[f]!=null) return L[f]; if(x[f]!=null) return x[f]; return null; }
+function spct(L,P,f){ if(L&&L.pct&&L.pct[f]!=null) return L.pct[f]; const a=sval(L,f), b=sval(P,f);
+  if(a!=null&&b&&pdays(L)===pdays(P)) return Math.round((a-b)/Math.abs(b)*1000)/10; return null; }
+const sseries=(L,f)=>!L?null:((L.daily&&L.daily[f])||(L.daily_ig&&L.daily_ig[f])||(f==='video_3s'?L.daily_video_3s:null)||null);
+
+/* ---------- charts (SVG strings, theme colors through CSS variables) ---------- */
+function spark(arr){ if(!arr||arr.length<2) return ''; const w=200,h=40,mx=Math.max(...arr,1);
+  const pts=arr.map((v,i)=>[(i/(arr.length-1))*w,h-2-(v/mx)*(h-6)]); const d='M'+pts.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' L');
+  return `<svg class="spk" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="${d} L${w} ${h} L0 ${h} Z" style="fill:var(--chart-fill)"/><path d="${d}" fill="none" style="stroke:var(--chart)" stroke-width="1.75" vector-effect="non-scaling-stroke"/></svg>`; }
+/* Line chart over daily values. vals may contain null (not entered): the line breaks there. */
+function lineChart(vals,startISO,label){
+  const n=vals.length, real=vals.filter(v=>v!=null); if(n<2||!real.length) return '<div class="empty"><b>Not enough days yet</b>The chart draws once two or more days have numbers.</div>';
+  const W=900,H=250,pl=44,pr=14,pt=22,pb=28,mx=Math.max(...real,1);
+  const X=i=>pl+(i/(n-1))*(W-pl-pr), Y=v=>pt+(1-v/mx)*(H-pt-pb), day=i=>addDays(startISO,i);
+  let segs=[],cur=[]; vals.forEach((v,i)=>{ if(v==null){ if(cur.length) segs.push(cur); cur=[]; } else cur.push([X(i),Y(v)]); }); if(cur.length) segs.push(cur);
+  const path=s=>'M'+s.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' L');
+  const area=segs.filter(s=>s.length>1).map(s=>`<path d="${path(s)} L${s[s.length-1][0].toFixed(1)} ${Y(0)} L${s[0][0].toFixed(1)} ${Y(0)} Z" style="fill:var(--chart-fill)"/>`).join('');
+  const lines=segs.map(s=>s.length>1?`<path d="${path(s)}" fill="none" style="stroke:var(--chart)" stroke-width="2.25" stroke-linejoin="round"/>`:`<circle cx="${s[0][0]}" cy="${s[0][1]}" r="3" style="fill:var(--chart)"/>`).join('');
+  const grid=[0,.5,1].map(f=>{ const v=Math.round(mx*f); return `<line x1="${pl}" x2="${W-pr}" y1="${Y(v)}" y2="${Y(v)}" style="stroke:var(--line)"/><text class="axis" x="${pl-6}" y="${Y(v)+4}" text-anchor="end">${kfmt(v)}</text>`; }).join('');
+  const xi=[0,Math.floor((n-1)/2),n-1]; const xl=xi.map(i=>`<text class="axis" x="${X(i)}" y="${H-8}" text-anchor="${i===0?'start':i===n-1?'end':'middle'}">${shortD(day(i))}</text>`).join('');
+  const mi=vals.indexOf(Math.max(...real)), tot=real.reduce((a,c)=>a+c,0);
+  const tx=Math.min(X(mi)+8,W-150), ty=Math.max(Y(vals[mi])-8,14);
+  return `<svg class="line" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(label)} per day, ${shortD(day(0))} to ${shortD(day(n-1))}. Total ${tot.toLocaleString('en-US')}. Highest ${vals[mi].toLocaleString('en-US')} on ${shortD(day(mi))}.">${grid}${area}${lines}
+    <circle cx="${X(mi)}" cy="${Y(vals[mi])}" r="5" style="fill:var(--chart);stroke:var(--panel)" stroke-width="2"/><text class="peak" x="${tx}" y="${ty}">Peak ${kfmt(vals[mi])} · ${shortD(day(mi))}</text>${xl}</svg>`; }
+const hbar=(label,v,max,alt,unit,best)=>`<div class="hbar${best?' best':''}"><span>${esc(label)}</span><span class="tr"><span class="fl${alt?' alt':''}" style="display:block;width:${max?Math.max(2,v/max*100):0}%"></span></span><span class="n">${(v%1?v.toFixed(1):(+v).toLocaleString('en-US'))+(unit??'')}</span></div>`;
+const learnBox=f=>{ const L=LEARN[f]; return L?`<details class="learn"><summary>What does this mean?</summary>${[['What it is',L[0]],['Why it matters',L[1]],['How to grow it',L[2]]].map(([h,x])=>`<p><b>${h}:</b> ${esc(x)}</p>`).join('')}</details>`:''; };
+
+const chartPick={};   /* business id -> chosen metric for its trend chart */
+function socialSection(b){
+  const ps=socialPeriods(b); if(!ps.length) return '';
+  const L=ps[0], P=ps[1], A=(ps.find(p=>p.audience)||{}).audience, id=esc(b.id);
+  const groups=[]; SM.forEach(([f,k,g])=>{ if(sval(L,f)==null) return; let G=groups.find(x=>x.g===g); if(!G){ G={g,ms:[]}; groups.push(G); } G.ms.push([f,k]); });
+  const card=([f,k])=>{ const v=sval(L,f), p=spct(L,P,f), [t,c]=arrowTxt(p), s=sseries(L,f);
+    const sub = f==='followers'&&L.extra ? `<span class="note">Facebook ${kfmt(L.extra.fb_followers)} · Instagram ${kfmt(L.extra.ig_followers)}</span>` : '';
+    return `<div class="kcard"><span class="k">${esc(k)}</span><span class="v">${kfmt(v)}</span><span class="d ${c}">${t?t+' <span class="muted">vs prior period</span>':'<span class="muted">No comparison yet</span>'}</span>${sub}${spark(s)}${learnBox(f)}</div>`; };
+  const avail=SM.filter(([f,,,ch])=>ch&&sseries(L,f)); let pick=chartPick[b.id]; if(!avail.find(m=>m[0]===pick)) pick=(avail[0]||[])[0];
+  const pm=avail.find(m=>m[0]===pick), arr=pick?sseries(L,pick):null, tot=arr?arr.reduce((a,c)=>a+c,0):0;
+  const trend = arr ? `<section class="sec" aria-labelledby="trS"><div class="sec-h"><h2 id="trS">Trend, day by day</h2><span class="spacer"></span><span class="note">${esc(shortD(L.daily_start||L.start))} to ${esc(shortD(L.end))}</span></div>
+      <div class="chseg" role="group" aria-label="Choose what the chart shows">${avail.map(([f,k])=>`<button type="button" data-chm="${id}" data-f="${f}" aria-pressed="${f===pick}">${esc(k)}</button>`).join('')}</div>
+      <div class="chart-h"><span class="big">${tot.toLocaleString('en-US')}</span><span class="lbl2">${esc(pm[1])} in this period · daily average ${Math.round(tot/arr.length).toLocaleString('en-US')}${(()=>{const [t]=arrowTxt(spct(L,P,pick));return t?' · '+t+' vs prior period':'';})()}</span></div>
+      ${lineChart(arr,L.daily_start||L.start,pm[1])}</section>` : '';
+  /* path to booking */
+  const S=[['Saw a post',sval(L,'fb_viewers')],['Visited the Page',sval(L,'fb_visits')],['Clicked a link',L.fb_link_clicks!=null?(+L.fb_link_clicks)+(+((L.extra||{}).ig_link_clicks)||0):null],['Booked',sval(L,'bookings')]];
+  const top=S[0][1]||1;
+  const funnel=`<section class="sec" aria-labelledby="fnS"><div class="sec-h"><h2 id="fnS">Path to booking</h2><span class="spacer"></span><span class="note">${esc(shortD(L.start))} to ${esc(shortD(L.end))}</span></div>
+    <div class="funnel">${S.map(([k,v],i)=>{ const pv=i?S[i-1][1]:null; return `<div class="fstep"><div class="k">${esc(k)}</div><div class="v">${v==null?'·':kfmt(v)}</div><div class="r">${i?(pv&&v!=null?(Math.round(v/pv*1000)/10)+'% of the step before':v==null?'Not tracked yet':''):'Starting point'}</div><div class="fb" style="width:${v==null?0:Math.max(3,Math.sqrt(v/top)*100)}%" aria-hidden="true"></div></div>`; }).join('')}</div>
+    <div class="tfoot"><span>Bar widths use a square-root scale so small steps stay visible.</span></div></section>`;
+  /* best days */
+  const names=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+  const dayAvg=(arr,start)=>{ const bk=names.map(()=>[]); arr.forEach((v,i)=>{ const d=parseDate(addDays(start,i)); bk[(d.getDay()+6)%7].push(v); }); return bk.map(x=>x.length?Math.round(x.reduce((a,c)=>a+c,0)/x.length):0); };
+  const allDaily=f=>{ const pts=[]; ps.forEach(p=>{ const s=sseries(p,f); if(s) s.forEach((v,i)=>pts.push([addDays(p.daily_start||p.start,i),v])); }); const m=new Map(pts); return [...m.entries()].sort(); };
+  const daysBlock=[['fb_views','Facebook',0],['ig_views','Instagram',1]].map(([f,lab,alt])=>{ const pts=allDaily(f); if(pts.length<7) return '';
+    const a=dayAvg(pts.map(p=>p[1]),pts[0][0]), mx=Math.max(...a,1), bi=a.indexOf(mx);
+    return `<h3 class="kgh">${lab} views · best day: ${names[bi]}</h3>${a.map((v,i)=>hbar(names[i],v,mx,alt,'',i===bi)).join('')}`; }).join('');
+  const days=`<section class="sec" aria-labelledby="bdS"><div class="sec-h"><h2 id="bdS">Best days to post</h2><span class="spacer"></span><span class="note">Average views by weekday</span></div><div class="sec-b">${daysBlock||'<p class="note">Needs at least a week of daily numbers.</p>'}</div></section>`;
+  /* audience */
+  let aud='<p class="note">Audience details appear once Meta has enough followers to report them.</p>';
+  if(A){ const ages=Object.keys(A.age_women||{}), tot2=ages.map(a=>(A.age_women[a]||0)+((A.age_men||{})[a]||0)), mx=Math.max(...tot2,1), cm=(A.cities&&A.cities[0]||[0,1])[1];
+    aud=`<div class="legend"><span><i style="background:var(--chart)"></i>Women ${A.women}%</span><span><i style="background:var(--chart-2)"></i>Men ${A.men}%</span></div>
+      <div class="split" role="img" aria-label="Women ${A.women} percent, men ${A.men} percent"><span style="width:${A.women}%;background:var(--chart)"></span><span style="width:${A.men}%;background:var(--chart-2)"></span></div>
+      <h3 class="kgh" style="margin-top:12px">Age</h3>${ages.map((a,i)=>hbar(a,Math.round(tot2[i]*10)/10,mx,0,'%',tot2[i]===mx)).join('')}
+      ${(A.cities||[]).length?`<h3 class="kgh" style="margin-top:12px">Top cities</h3>${A.cities.slice(0,6).map(([c,v],i)=>hbar(c.replace(/, WI$/,''),v,cm,1,'%',i===0)).join('')}`:''}
+      ${A.source?`<p class="note" style="margin-top:8px">${esc(A.source)}</p>`:''}`; }
+  const audience=`<section class="sec" aria-labelledby="auS"><div class="sec-h"><h2 id="auS">Who follows you</h2></div><div class="sec-b">${aud}</div></section>`;
+  /* top posts */
+  const tp=(L.top_posts||[]).slice().sort((x,y)=>(y.views||0)-(x.views||0)).slice(0,8), tmx=Math.max(1,...tp.map(p=>p.views||0));
+  const tops=`<section class="sec" aria-labelledby="tpS"><div class="sec-h"><h2 id="tpS">Top posts</h2><span class="spacer"></span><span class="note">Views, ${esc(shortD(L.start))} to ${esc(shortD(L.end))}</span></div><div class="sec-b">
+    ${tp.length?tp.map((p,i)=>`<div class="hbar${i===0?' best':''}" style="grid-template-columns:minmax(0,2.2fr) minmax(0,1fr) 4.5em"><span title="${esc(p.platform||'')} · ${esc(shortD(p.date))}">${esc(p.title)} <span class="muted">· ${esc(shortD(p.date))}</span></span><span class="tr"><span class="fl" style="display:block;width:${Math.max(2,(p.views||0)/tmx*100)}%"></span></span><span class="n">${kfmt(p.views)}</span></div>`).join(''):'<p class="note">No posts logged for this period.</p>'}</div></section>`;
+  /* period history: daily average views, so a 4-week period and a 1-week period compare fairly */
+  const hist=ps.slice().reverse().map(p=>({p,v:sval(p,'fb_views')!=null?Math.round(sval(p,'fb_views')/pdays(p)):null})).filter(x=>x.v!=null), hmx=Math.max(1,...hist.map(x=>x.v));
+  const history=`<section class="sec" aria-labelledby="phS"><div class="sec-h"><h2 id="phS">Period history</h2><span class="spacer"></span><span class="note">Average Facebook views per day</span></div><div class="sec-b">
+    ${hist.map((x,i)=>hbar(shortD(x.p.start)+' to '+shortD(x.p.end),x.v,hmx,0,'',i===hist.length-1)).join('')||'<p class="note">Nothing logged yet.</p>'}</div></section>`;
+  return `<div class="ph-row" style="margin-bottom:12px"><div><h2>Social media</h2><p>Latest period: ${esc(fmtDate(L.start))} to ${esc(fmtDate(L.end))}${b.feedUpdatedAt?` · updated ${esc(new Date(b.feedUpdatedAt).toLocaleDateString('en-US',{month:'short',day:'numeric'}))}`:''}. ${esc((b.social&&b.social.source)||L.source||'')}</p></div></div>
+  <div class="stackv" style="margin-bottom:24px">
+    ${groups.map(G=>`<section aria-label="${esc(G.g)}"><h3 class="kgh">${esc(G.g)}</h3><div class="kgrid">${G.ms.map(card).join('')}</div></section>`).join('')}
+    ${trend}
+    <div class="duo">${funnel}${history}</div>
+    <div class="trio">${days}${audience}${tops}</div>
+  </div>`;
+}
+
+/* Daily results you enter: chart of the last 30 days for one measure */
+const resPick={};
+function resultsChart(b){
+  const R=b.results||[]; if(!R.length) return '';
+  const t=todayISO(), start=addDays(t,-29), byDay=new Map(R.map(r=>[r.date,r]));
+  const avail=RESULT_FIELDS.filter(([k])=>R.some(r=>r.date>=start&&has(r[k]))); if(!avail.length) return '';
+  let k=resPick[b.id]; if(!avail.find(f=>f[0]===k)) k=avail[0][0]; const lab=avail.find(f=>f[0]===k)[1];
+  const vals=Array.from({length:30},(_,i)=>{ const r=byDay.get(addDays(start,i)); return r&&has(r[k])?+r[k]:null; });
+  return `<section class="sec" aria-labelledby="rcH" style="margin-bottom:16px"><div class="sec-h"><h2 id="rcH">Your daily results, last 30 days</h2><span class="spacer"></span><span class="note">Gaps are days with nothing entered</span></div>
+    <div class="chseg" role="group" aria-label="Choose what the chart shows">${avail.map(([f,l])=>`<button type="button" data-rcm="${esc(b.id)}" data-f="${f}" aria-pressed="${f===k}">${esc(l.replace(' (USD)','').replace(' (total)',''))}</button>`).join('')}</div>
+    ${lineChart(vals,start,lab)}</section>`;
+}
+
+/* Launch Studio style feed panels (latest numbers, gaps, moves) and campaigns */
+function feedPanels(b){
+  let h=''; const m=b.metrics;
+  if(m){ const row=(l,v)=>v===undefined||v===null||v===''?'':`<span>${esc(l)}</span><span class="num">${esc(v)}</span>`;
+    h+=`<section class="sec" aria-labelledby="fmH"><div class="sec-h"><h2 id="fmH">Latest numbers</h2><span class="count">${m.asOf?'Through '+esc(fmtDate(m.asOf)):''}</span></div><div class="sec-b mini">
+      ${row('Ad spend',m.adSpend!==undefined?'$'+(+m.adSpend).toFixed(2):'')}${row('Impressions',m.impressions)}${row('People reached',m.reach)}${row('Landing page views',m.landingPageViews)}${row('Form requests',m.formRequests)}${row('Messages waiting',m.fbMessagesWaiting)}${row('Comments waiting',m.fbCommentsWaiting)}</div>
+      ${m.notes?`<div class="sec-b note" style="border-top:1px solid var(--line)">${esc(m.notes)}</div>`:''}</section>`; }
+  if((b.gaps||[]).length){ const lv={high:'risk',medium:'warn',low:'ok'};
+    h+=`<section class="sec" aria-labelledby="gpH"><div class="sec-h"><h2 id="gpH">Gaps to close</h2><span class="count num">${b.gaps.length}</span></div><div class="sec-b"><ul class="plain">${b.gaps.map(g=>`<li style="margin-bottom:8px"><span class="state ${lv[g.level]||''}">${esc(g.level==='high'?'Do today':g.level==='medium'?'This week':'OK')}</span> ${esc(g.text)}</li>`).join('')}</ul></div></section>`; }
+  if((b.moves||[]).length) h+=`<section class="sec" aria-labelledby="mvH"><div class="sec-h"><h2 id="mvH">Moves to improve reach</h2></div><div class="sec-b"><ul class="plain">${b.moves.map(x=>`<li style="margin-bottom:6px">${esc(x)}</li>`).join('')}</ul></div></section>`;
+  if(h&&b.feedUpdatedAt) h+=`<p class="note">Updated automatically ${esc(new Date(b.feedUpdatedAt).toLocaleString('en-US',{dateStyle:'medium',timeStyle:'short'}))}.</p>`;
+  return h?`<div class="duo" style="margin-bottom:16px"><div class="stackv">${h}</div></div>`:'';
+}
+function campState(s){ const c={Idea:'',Live:'ok',Running:'ok',Scheduled:'info','Internal Review':'warn','Client Review':'warn',Paused:'warn',Ended:'',Analyzed:''}[s]||''; return `<span class="state ${c}">${esc(s||'Not set')}</span>`; }
+function campaignsPanel(b){
+  const rank={Live:0,Running:0,Scheduled:1,'Internal Review':2,'Client Review':2,Paused:3,Idea:4,Ended:5,Analyzed:5}; const list=(b.campaigns||[]).slice().sort((x,y)=>((rank[x.status]??3)-(rank[y.status]??3))||String(x.start||'').localeCompare(String(y.start||'')));
+  const dates=c=>[c.start&&fmtDate(c.start),c.end&&fmtDate(c.end)].filter(Boolean).join(' to ');
+  return `<div class="stackv">${list.map((c,i)=>`<section class="sec" aria-labelledby="cmH${i}"><div class="sec-h"><h2 id="cmH${i}">${esc(c.name)}</h2><span class="spacer"></span>${campState(c.status)}</div>
+    <div class="sec-b"><dl class="kv">
+      ${c.channel?`<dt>Channel</dt><dd>${esc(c.channel)}</dd>`:''}${dates(c)?`<dt>Dates</dt><dd>${esc(dates(c))}</dd>`:''}${c.budget?`<dt>Budget</dt><dd>${esc(c.budget)}</dd>`:''}
+      ${c.goal?`<dt>Goal</dt><dd>${esc(c.goal)}</dd>`:''}${c.audience?`<dt>Audience</dt><dd>${esc(c.audience)}</dd>`:''}${c.tracking?`<dt>Tracking</dt><dd>${esc(c.tracking)}</dd>`:''}
+      ${c.results?`<dt>Results</dt><dd>${esc([c.results.spend!==undefined&&('$'+(+c.results.spend).toFixed(2)+' spent'),c.results.impressions!==undefined&&(c.results.impressions+' impressions'),c.results.landingPageViews!==undefined&&(c.results.landingPageViews+' landing page views'),c.results.costPerLPV&&('$'+(+c.results.costPerLPV).toFixed(2)+' per view'),c.results.leads!==undefined&&(c.results.leads+' requests')].filter(Boolean).join(', '))}${c.results.asOf?' (through '+esc(fmtDate(c.results.asOf))+')':''}</dd>`:''}
+      ${c.nextStep?`<dt>Next step</dt><dd>${esc(c.nextStep)}</dd>`:''}</dl>
+    ${(c.items||[]).length?`<p class="note" style="margin:10px 0 4px">${esc(c.itemsLabel||'Details')}</p><ul class="plain">${c.items.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
+    ${(c.links||[]).length?`<p class="note" style="margin:10px 0 4px">Links</p><ul class="plain">${c.links.filter(l=>/^https:\/\//.test(l.url||'')).map(l=>`<li><a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}<span class="sr"> (opens in a new tab)</span></a></li>`).join('')}</ul>`:''}
+    </div></section>`).join('')}
+    <p class="note">Campaigns come from the daily data feed. Editing arrives with Campaign Studio.</p></div>`;
+}
+
+/* Overview: one chart card per business that has live numbers */
+function liveCards(){
+  const cards=db.businesses.map(b=>{ const ps=socialPeriods(b), L=ps[0], P=ps[1], m=b.metrics, R=sortedResults(b);
+    let rows='', sp='', when='';
+    if(L){ rows=[['fb_views','FB views'],['fb_viewers','FB viewers'],['fb_link_clicks','Link clicks'],['bookings','Bookings from social']].filter(([f])=>sval(L,f)!=null).map(([f,k])=>{ const [t,c]=arrowTxt(spct(L,P,f)); return `<span class="row"><span>${k}</span><span><b>${kfmt(sval(L,f))}</b> ${t?`<span class="${c==='up'?'c-ok':'c-risk'}" style="font-size:12px">${t}</span>`:''}</span></span>`; }).join('');
+      sp=spark(sseries(L,'fb_views')); when=`${shortD(L.start)} to ${shortD(L.end)}`; }
+    else if(m){ rows=[['Ad spend',m.adSpend!=null?'$'+(+m.adSpend).toFixed(2):null],['People reached',m.reach],['Impressions',m.impressions],['Landing page views',m.landingPageViews]].filter(x=>x[1]!=null).map(([k,v])=>`<span class="row"><span>${k}</span><b>${typeof v==='number'?kfmt(v):esc(v)}</b></span>`).join(''); when=m.asOf?'Through '+shortD(m.asOf):''; }
+    if(R.length){ const t=todayISO(), vals=Array.from({length:14},(_,i)=>{ const r=R.find(x=>x.date===addDays(t,i-13)); return r&&hasInq(r)?inquiries(r):0; });
+      rows+=`<span class="row"><span>Inquiries, last entry</span><b>${hasInq(R[0])?inquiries(R[0]):'·'}</b></span>`; if(!sp) sp=spark(vals); if(!when) when='Last entry '+shortD(R[0].date); }
+    if(!rows) return '';
+    return `<button class="livecard" type="button" data-open="${esc(b.id)}" data-tab="Analytics"><span class="t"><span class="mono" aria-hidden="true" style="${monoStyle(b)}">${esc(initials(b))}</span>${esc(bizName(b))}<span class="spacer"></span><span class="note">${esc(when)}</span></span>${rows}${sp}<span class="sr">. Open analytics</span></button>`; }).filter(Boolean);
+  return `<section class="sec" aria-labelledby="lvH" style="margin-bottom:16px"><div class="sec-h"><h2 id="lvH">Live numbers</h2><span class="spacer"></span><span class="note">${lastRefresh?'Checked '+lastRefresh.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}):'Loading data files'}</span></div>
+    ${cards.length?`<div class="live-grid">${cards.join('')}</div>`:'<div class="empty"><b>No live numbers yet</b>Numbers appear after the data files load or after you enter results.</div>'}</section>`;
+}
+
+/* ---------- ticker ---------- */
+function tickerItems(){
+  const out=[];
+  db.businesses.forEach(b=>{ const bz=`<span class="bz" style="${monoStyle(b)}">${esc(initials(b))}</span>`, nm=bizName(b);
+    const ps=socialPeriods(b), L=ps[0], P=ps[1];
+    if(L){ SM.forEach(([f,k])=>{ const v=sval(L,f); if(v==null) return; const [t,c]=arrowTxt(spct(L,P,f)); out.push({h:`${bz}${esc(k)} <span class="tv">${kfmt(v)}</span>${t?` <span class="${c}">${t}</span>`:''}`,s:`${nm}, ${k}: ${kfmt(v)}${t?', '+(c==='up'?'up ':'down ')+t.slice(2):''}`}); });
+      const tp=(L.top_posts||[]).slice().sort((x,y)=>(y.views||0)-(x.views||0))[0]; if(tp) out.push({h:`${bz}Top post <span class="tv">${esc(tp.title)}</span> ${kfmt(tp.views)} views`,s:`${nm}, top post: ${tp.title}, ${kfmt(tp.views)} views`}); }
+    const m=b.metrics; if(m){ [['Ad spend',m.adSpend!=null?'$'+(+m.adSpend).toFixed(2):null],['Reach',m.reach],['Landing page views',m.landingPageViews]].forEach(([k,v])=>{ if(v==null) return; out.push({h:`${bz}${k} <span class="tv">${typeof v==='number'?kfmt(v):esc(v)}</span>`,s:`${nm}, ${k}: ${v}`}); }); }
+    ['visitors','clicks','calls','bookings','revenue'].forEach(k=>{ const c=compare(b,k); if(!c) return; const l=RESULT_FIELDS.find(f=>f[0]===k)[1].replace(' (USD)','');
+      const [t,cl]=arrowTxt(c.pct==null?null:c.pct); const v=k==='revenue'?money(c.val):kfmt(c.val);
+      out.push({h:`${bz}${esc(l)} <span class="tv">${v}</span>${t?` <span class="${cl}">${t}</span>`:''} <span class="muted">${esc(shortD(c.last.date))}</span>`,s:`${nm}, ${l} on ${shortD(c.last.date)}: ${v}`}); });
+  });
+  return out;
+}
+function tickerPaused(){ try{ return localStorage.getItem(KEY+'.tickerPaused')==='1'; }catch(e){ return false; } }
+function renderTicker(){
+  const tr=$('#tkTrack'), sr=$('#tkSr'), tk=$('#ticker'); if(!tr) return;
+  const items=tickerItems();
+  if(!items.length){ tr.classList.remove('go'); tr.innerHTML='<span class="tk">Numbers appear here once the data files load or you enter results.</span>'; sr.textContent='No live numbers yet.'; return; }
+  const one=items.map(i=>`<span class="tk">${i.h}</span>`).join(''); tr.innerHTML=one+one; tr.style.setProperty('--tk-dur',Math.max(40,items.length*4.5)+'s'); tr.classList.add('go');
+  sr.innerHTML=`<span>Latest numbers: </span>${items.map(i=>esc(i.s)).join('; ')}.`;
+  const p=tickerPaused(); tk.classList.toggle('paused',p); const btn=$('#tkPause'); btn.innerHTML=`<i data-lucide="${p?'play':'pause'}"></i><span>${p?'Play':'Pause'}</span>`; btn.setAttribute('aria-label',p?'Play ticker':'Pause ticker');
 }
 
 /* ===================== Views ===================== */
@@ -734,6 +1032,7 @@ function viewOverview(){
       ${tile('circle-check','Approvals',m.awaiting?'c-warn':'c-mute',m.awaiting?`${m.awaiting} waiting`:'Clear','Internal and client review','appr')}
       ${tile('send','Publishing','c-mute','Off','Not connected until Phase 6','pub')}
     </div></section>
+    ${liveCards()}
     <div class="minis" aria-label="More counts"><span>Businesses<b class="num">${m.count}</b></span><span>Website projects<b class="num">${m.webProjects}</b></span><span>Renewals, next 60 days<b class="num">${m.renewals.length}</b></span><span>Overdue tasks<b class="num">0</b></span><span>Inquiries today<b class="num">${inqToday===null?'Not entered':inqToday}</b></span></div>
 
     <section class="sec" aria-labelledby="bsH"><div class="sec-h"><h2 id="bsH">Business status</h2><span class="count">${list.length}</span></div>
@@ -896,7 +1195,8 @@ function tabPanel(b){
     </div></div>`;
   if(wsTab==='Brand') return brandTab(b);
   if(wsTab==='Website') return `<div class="ws"><div class="stackv">${group(b.web,WEB_FIELDS,'w')}</div><div class="callout">The client keeps ownership of their domain and business accounts. Record where they live here, never the passwords.</div></div>`;
-  if(wsTab==='Analytics') return resultsTab(b);
+  if(wsTab==='Analytics') return feedPanels(b)+socialSection(b)+resultsChart(b)+resultsTab(b);
+  if(wsTab==='Campaigns' && (b.campaigns||[]).length) return campaignsPanel(b);
   if(wsTab==='Contract' && isOwn(b)) return `<section class="sec"><div class="empty" style="padding:48px 14px"><b>No contract needed</b>${esc(bizName(b))} is marked as ${esc(b.relationship.toLowerCase())}, so it has no client contract and is left out of revenue and renewal alerts.<br>To change that, edit Relationship in the Identity section of the Overview tab.</div></section>`;
   if(wsTab==='Contract') return `<div class="ws"><div class="stackv">${group(b.contract,CONTRACT_FIELDS,'c')}</div>
     <section class="sec" aria-labelledby="pkH"><div class="sec-h"><h2 id="pkH">Default packages</h2></div><div class="sec-b mini">${db.settings.packages.map(p=>`<span>${esc(p.name)}</span><span class="num">${p.monthly?money(p.monthly)+'/mo':money(p.oneTime)}</span>`).join('')}</div>
@@ -1297,6 +1597,14 @@ matchMedia('(prefers-color-scheme: dark)').addEventListener('change',applyTheme)
 
 window.addEventListener('hashchange',()=>{ render(); });
 renderQuick(); syncCollapse(); render(); applyTheme();
+document.addEventListener('click', e=>{
+  const t=e.target.closest('[data-chm],[data-rcm]');
+  if(t){ const isR=t.hasAttribute('data-rcm'), id=isR?t.dataset.rcm:t.dataset.chm; (isR?resPick:chartPick)[id]=t.dataset.f; render();
+    const again=document.querySelector(`[data-${isR?'rcm':'chm'}="${CSS.escape(id)}"][data-f="${CSS.escape(t.dataset.f)}"]`); again&&again.focus(); }
+});
+$('#tkPause').addEventListener('click',()=>{ const p=!tickerPaused(); try{ localStorage.setItem(KEY+'.tickerPaused',p?'1':'0'); }catch(e){} renderTicker(); refreshIcons(); announce(p?'Ticker paused':'Ticker playing'); });
+$('#refreshBtn').addEventListener('click',async()=>{ const b=$('#refreshBtn'); if(b.classList.contains('spin')) return; b.classList.add('spin'); b.setAttribute('aria-busy','true'); try{ await loadFeeds(true); }finally{ b.classList.remove('spin'); b.removeAttribute('aria-busy'); } });
+loadFeeds(false);
 const ts=$('#thSel'); if(ts) ts.value=themePref();
 }
 </script>

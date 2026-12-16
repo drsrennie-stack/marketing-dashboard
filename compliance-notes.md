@@ -131,6 +131,18 @@ Not yet performed with a live screen reader. Verified structurally: landmarks, h
 
 All added hues measured on the Console panel (#121815): gold 10.72:1, blue 8.68:1, violet 7.89:1, teal 10.02:1, pink 8.15:1, orange 8.93:1, green 10.93:1, coral 7.86:1. Business colors from brand palettes are used only if they reach 4:1 on black; initials text switches between black and white for the better ratio. Color is never the only signal: every tile, meter and alert keeps its text.
 
+## 6d. Live ticker, charts and data feeds (0.8.0)
+
+- Ticker: a labeled region ("Live numbers") with a visible Pause / Play button (WCAG 2.2.2), pauses on hover and on keyboard focus, and remembers the choice. The moving copy is hidden from screen readers; a visually hidden sentence lists the same numbers once. With reduced motion on, it does not move and can be scrolled instead.
+- Up and down are shown with a triangle and a word-free percent, never color alone.
+- Charts are SVG with role="img" and a summary label (range, total, highest day). Every chart value is also shown as text in the cards, bars or tables beside it. Sparklines are decorative (aria-hidden) because the card states the number.
+- Chart metric pickers are toggle buttons with aria-pressed; focus returns to the pressed button after the chart redraws.
+- Refresh button has the accessible name "Refresh data" (visible text "Refresh"), shows aria-busy while loading, and the result is announced through the existing live region.
+- Explainer text ("What it is / Why it matters / How to grow it") uses Inter 300 at 1.6 line height in secondary ink, per Dr. Rennie's request for lighter, easier-to-read text.
+- Contrast, new pairs: Light: pressed chip 9.14:1, up 6.33:1, down 6.92:1, chart line 9.63:1, gold bars 5.05:1, explainer text 9.87:1. Dark: pressed chip 7.0:1, up 7.97:1, down 7.15:1, gold 8.83:1, explainer 9.49:1. Console: pressed chip 8.82:1, up 10.93:1, down 8.29:1, gold 10.48:1, explainer 10.17:1.
+- Live business cards on the Overview are single buttons containing only phrasing content; their accessible name ends with "Open analytics".
+- Data feeds hold totals only. No client names, health details or messages are in data/*.json.
+
 ## 7. Reviewer
 
 Built and audited by Claude (automated checks and code review), December 4, 2026. Awaiting review by Dr. Sharilyn Rennie.
